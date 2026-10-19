@@ -4,8 +4,6 @@ local configuration = require("dagit._core.configuration")
 
 local M = {}
 
---- Configuration problems for the current user settings.
----
 ---@return string[]
 function M.get_issues()
     local _, issues = configuration.resolve()

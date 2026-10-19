@@ -1,22 +1,10 @@
 --- Compact commit graph.
 ---
---- Each commit is one row. The first parent keeps the current lane, which
---- draws the main line straight down. Extra parents open a lane to the right.
---- The commit glyph carries the vertical stroke and is drawn to the cell
---- edge, so a straight lane meets the next row.
---- Lanes that lead to the same commit stay apart until that commit. The left
---- lane stays, and the others draw a line into it on that row. When this
---- commit has another parent, the cell beside the commit is an arrow pointing
---- at it. A parent lane that continues through the row draws a junction, so
---- the arrow meets the line. Where a branch is created, that cell stays a
---- plain line.
---- A child does not join early just because its parent is already another lane.
---- A lane keeps its column when a column to its left ends. The gap stays, so
---- the line does not jump. A new branch may start in that gap. A horizontal
---- that crosses the gap is drawn through it.
---- When a commit both merges a parent and is the parent of another branch,
---- the merged parent stays on the node. The other branch joins the line
---- above that node, so the two lines do not share a cell.
+--- The first parent keeps its lane, so the main line stays straight. A lane
+--- keeps its column when a column to the left ends, so the line does not
+--- jump. Sibling lanes meet on the shared parent, not earlier. When a merge
+--- and an arriving branch would share a cell, the arrival joins above the
+--- node.
 
 local M = {}
 
@@ -53,8 +41,6 @@ local function symbol_issues(symbols)
     return {}
 end
 
---- Draw `commits` from newest to oldest.
----
 --- A lane stays muted while it only carries commits that are not on a local
 --- branch (`remote_only`). Reaching a commit that is on a local branch clears
 --- the mute for that commit and the history below it.
@@ -111,9 +97,8 @@ function M.layout(commits, symbols)
         end
     end
 
-    -- One elbow per target, nearest first. The line leaves `origin` and turns
-    -- at `corner` in the target column. A column that already ended stays
-    -- blank, so a later elbow does not paint across it.
+    -- Nearest target first. A column that already ended stays blank, so a
+    -- later elbow does not paint across it.
     local function elbows(lanes, origin, targets, corner, color_at, muted_at)
         local revealed = {}
 

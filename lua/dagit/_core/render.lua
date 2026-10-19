@@ -34,8 +34,6 @@ local M = {}
 ---@field above_lines? string[][][] Virt lines above a commit where a branch joins the line.
 ---@field remote_only boolean? Commit is not on a local branch. Detail text is muted.
 
---- True when an |os.date()| format already prints a clock.
----
 ---@param format string
 ---@return boolean
 local function format_has_time(format)
@@ -58,8 +56,6 @@ local function with_clock(format)
     return format .. " %H:%M"
 end
 
---- True when an |os.date()| format already prints a year.
----
 ---@param format string
 ---@return boolean
 local function format_has_year(format)
@@ -152,8 +148,6 @@ function M.format_date(timestamp, format, now)
     return formatted
 end
 
---- Shorten `text` so its display width is at most `max_width`.
----
 ---@param text string
 ---@param max_width integer
 ---@return string
@@ -234,7 +228,7 @@ local function is_head(commit)
     return false
 end
 
---- Fade a text group on a commit that is not on a local branch.
+--- Remote-only rows use the muted copy. HEAD and `(upstream gone)` stay full strength.
 ---
 ---@param group string
 ---@param remote boolean
@@ -279,7 +273,7 @@ local HEAD_MARK = " HEAD "
 -- Piece group replaced with the lane's reversed badge, `DagitGraphNRev`.
 local BRANCH_MARK = "DagitBranchMark"
 
---- Lower sorts first beside the HEAD badge.
+--- Head, then a local branch, then a remote.
 local REF_PRIORITY = {
     head = 1,
     branch = 2,
@@ -305,14 +299,12 @@ local function decorate(name, kind, icons)
     return icon .. name, REF_GROUP[kind] or "DagitRefBranch"
 end
 
---- `HEAD branch …` pieces that fit in `config.ref_max_width`.
+--- Inline refs that fit in `config.ref_max_width`.
 ---
---- Tags are drawn on the right, not here. Head, local branches, and remotes
---- are kept in that order. Each branch name is its own reversed badge, with
---- a space on each side, and a plain space sits between badges. A detached
---- HEAD is the badge alone. `(upstream gone)` stays after that branch.
---- Names that do not fit are dropped from the end and then truncated. The
---- badges, the gaps, and `(upstream gone)` count toward the width.
+--- Tags are drawn on the right. A plain space sits between badges so the
+--- reversed fills do not touch. A detached HEAD is the badge alone.
+--- Names that do not fit are dropped from the end, then truncated. Badge
+--- padding and `(upstream gone)` count toward the width.
 ---
 ---@param refs dagit.Ref[]
 ---@param config dagit.Config
@@ -358,7 +350,7 @@ function M.decoration(refs, config)
         return item.kind == "head" and item.name == "HEAD"
     end
 
-    --- Branch names drawn as badges. Detached HEAD has none.
+    --- Detached HEAD has no name badge.
     ---
     ---@param list { text: string, upstream_gone: boolean, kind: string, name: string }[]
     ---@return { text: string, kind: string, name: string, upstream_gone: boolean }[]
@@ -396,7 +388,6 @@ function M.decoration(refs, config)
             return width
         end
 
-        -- Plain cell between the HEAD badge and the first name.
         if has_badge(list) then
             width = width + 1
         end
@@ -406,7 +397,6 @@ function M.decoration(refs, config)
                 width = width + 1
             end
 
-            -- A space on each side, so the reversed fill reads as a badge.
             width = width + vim.api.nvim_strwidth(item.text) + 2
 
             if item.upstream_gone then
@@ -440,7 +430,6 @@ function M.decoration(refs, config)
         return pieces
     end
 
-    -- A plain cell between badges, so the reversed fills do not touch.
     if has_badge(items) then
         pieces[#pieces + 1] = { text = " ", group = "DagitPad" }
     end
@@ -801,12 +790,8 @@ function M.file_summary(files)
     return parts
 end
 
---- Virtual lines under an expanded commit.
----
---- More than five files start with a count. The description comes next.
---- File rows follow, colored by status. A commit that is not local uses
---- the muted copy of those colors. Each line repeats the graph lanes
---- that continue past the commit, then the indent.
+--- A remote-only commit uses the muted colors. The graph prefix is
+--- repeated so the lanes continue through the block.
 ---
 ---@param line dagit.RenderedLine
 ---@param detail dagit.CommitDetail
@@ -898,7 +883,7 @@ function M.detail_virt_lines(line, detail)
     return virt_lines
 end
 
---- Buffer rows for an expanded commit. The cursor can move through them.
+--- Real buffer rows, so the cursor can move through the block.
 ---
 ---@param line dagit.RenderedLine
 ---@param detail dagit.CommitDetail

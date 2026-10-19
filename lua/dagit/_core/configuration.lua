@@ -112,8 +112,6 @@ end
 ---@type dagit.Opts?
 local user_opts = nil
 
---- Remember the table passed to `setup()`.
----
 ---@param opts dagit.Opts?
 function M.set_user_opts(opts)
     user_opts = opts
@@ -302,8 +300,6 @@ local function validate_keymaps(issues, cfg)
     end
 end
 
---- Collect configuration problems.
----
 ---@param cfg dagit.Config
 ---@return string[]
 function M.validate(cfg)

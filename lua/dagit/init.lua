@@ -31,34 +31,27 @@ function M.setup(opts)
     return config
 end
 
---- Open the git history in a horizontal split.
----
 ---@param opts dagit.OpenOpts?
 ---@return boolean opened
 function M.open(opts)
     return require("dagit._core.view").open(opts)
 end
 
---- Close the git history window.
 function M.close()
     require("dagit._core.view").close()
 end
 
---- Reload the open git history.
----
 ---@return boolean
 function M.refresh()
     return require("dagit._core.view").refresh()
 end
 
---- Commit displayed on the cursor row.
----
 ---@return dagit.Commit?
 function M.commit()
     return require("dagit._core.view").commit()
 end
 
---- Copy the full hash of the commit under the cursor.
+--- The history row shows seven characters.
 ---
 ---@return string?
 function M.copy_hash()
@@ -72,7 +65,7 @@ function M.expand()
     return require("dagit._core.view").expand()
 end
 
---- Show or hide the description and files for the commit under the cursor.
+--- Alias of `expand()`.
 ---
 ---@return boolean
 function M.show()
@@ -95,22 +88,18 @@ function M.filter_next()
     return require("dagit._core.view").filter_next()
 end
 
---- Select the previous commit filter and redraw.
+--- Wraps the same list as `filter_next()`.
 ---
 ---@return string? filter Active filter, or nil when the history is not focused.
 function M.filter_prev()
     return require("dagit._core.view").filter_prev()
 end
 
---- Run a `:Dagit` invocation.
----
 ---@param opts { fargs: string[] }
 function M.command(opts)
     require("dagit._core.command").run(opts)
 end
 
---- Completion for `:Dagit`.
----
 ---@param arg_lead string
 ---@param cmdline string
 ---@param _ integer

@@ -10,8 +10,6 @@ local FIELD = "\x1f"
 -- not spacing, and a terminal draws it as a stray glyph.
 local BOM = "\239\187\191"
 
---- Drop a leading UTF-8 byte-order mark.
----
 ---@param text string
 ---@return string
 local function strip_bom(text)
@@ -312,8 +310,6 @@ local function rev_list_window(commits, tips)
     return args
 end
 
---- Run a git command in `cwd` and return stdout.
----
 ---@param git_cmd string
 ---@param cwd string
 ---@param args string[]
@@ -338,8 +334,6 @@ local function run(git_cmd, cwd, args)
     return result.stdout or "", nil
 end
 
---- Repository root that contains `path`.
----
 ---@param git_cmd string
 ---@param path string
 ---@return string? root
@@ -366,8 +360,6 @@ local function without_stashes(log_args)
     return args
 end
 
---- Load commits for the history view.
----
 ---@param git_cmd string
 ---@param cwd string
 ---@param log_args string[]
@@ -433,10 +425,8 @@ function M.log(git_cmd, cwd, log_args, max_count)
     return commits, nil
 end
 
---- Description and changed files for one commit.
----
---- The description is the commit body. Files come from the first-parent diff,
---- so a merge lists what it brought in. Rename detection is on.
+--- Files come from the first-parent diff, so a merge lists what it brought in.
+--- Rename detection is on.
 ---
 ---@param git_cmd string
 ---@param cwd string
@@ -481,8 +471,6 @@ function M.changes(git_cmd, cwd, hash)
     }, nil
 end
 
---- Branch, remote, and tag names for command completion.
----
 ---@param git_cmd string
 ---@param cwd string
 ---@return string[]

@@ -1,4 +1,4 @@
---- History buffer and the bottom split that shows it.
+--- History window. The highlighted row is the selection. The caret is hidden.
 
 local configuration = require("dagit._core.configuration")
 local git = require("dagit._core.git")
@@ -223,8 +223,6 @@ local function paint_row(state, row, selected)
     end
 end
 
---- Put `>` or a space in the first cell. Other extmarks on the row are redrawn.
----
 ---@param state dagit.ViewState
 ---@param row integer One-based row.
 ---@param glyph string
@@ -336,7 +334,7 @@ local function paint_filter(state)
     end
 end
 
---- Commit rows, with the open description and file list under each one.
+--- Inserts open detail rows under their commit.
 ---
 ---@param state dagit.ViewState
 ---@param config dagit.Config
@@ -650,8 +648,7 @@ local function apply_window_options(win, height)
     }, ",")
 end
 
---- One-based row of the commit that is checked out.
---- The first row is used when that commit is outside the loaded log.
+--- The first row is used when the checked-out commit is outside the loaded log.
 ---
 ---@param commits dagit.Commit[]
 ---@return integer
@@ -882,7 +879,7 @@ function M.open(opts)
     return reload(states[existing_buf], true)
 end
 
---- Close the history window.
+--- The last window is replaced so Neovim does not quit.
 function M.close()
     local buf, win = find_window()
 
@@ -899,8 +896,6 @@ function M.close()
     end
 end
 
---- Reload commits into the open history buffer.
----
 ---@return boolean
 function M.refresh()
     local buf = find_window()
@@ -914,8 +909,6 @@ function M.refresh()
     return reload(states[buf])
 end
 
---- Commit under the cursor in the history window.
----
 ---@return dagit.Commit?
 function M.commit()
     local buf, win = find_window()
@@ -1000,15 +993,11 @@ local function cycle_filter(direction)
     return state.filter
 end
 
---- Select the next commit filter.
----
 ---@return string?
 function M.filter_next()
     return cycle_filter(1)
 end
 
---- Select the previous commit filter.
----
 ---@return string?
 function M.filter_prev()
     return cycle_filter(-1)
@@ -1053,8 +1042,6 @@ local function reveal(state, win, hash)
     select_row(state, focus)
 end
 
---- Open the description and files for `hash` when they are not already open.
----
 ---@param state dagit.ViewState
 ---@param win integer
 ---@param hash string
@@ -1108,7 +1095,7 @@ function M.expand()
     return open_hash(state, win, commit.hash)
 end
 
---- Show or hide the description and files under the cursor commit.
+--- Alias of `expand()`.
 ---
 ---@return boolean
 function M.show()
@@ -1137,8 +1124,6 @@ function M.collapse()
     return true
 end
 
---- Copy the full hash of the commit under the cursor.
----
 ---@return string? hash
 function M.copy_hash()
     local commit = M.commit()

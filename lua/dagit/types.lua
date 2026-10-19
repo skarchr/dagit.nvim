@@ -10,10 +10,9 @@
 ---@field upstream_gone boolean The local branch tracks a remote ref that no longer exists.
 
 ---@class dagit.Commit
---- One row in the history log.
----@field hash string Full commit hash.
----@field parents string[] Parent hashes. The first parent is the first parent Git records.
----@field author string Author name.
+---@field hash string Full commit hash. The row draws the first seven characters.
+---@field parents string[] The first parent stays in the same graph lane.
+---@field author string
 ---@field timestamp string Author time in ISO-8601.
 ---@field subject string First line of the commit message.
 ---@field refs dagit.Ref[]
@@ -24,7 +23,6 @@
 ---@field on_head boolean Reachable from the checked-out branch.
 
 ---@class dagit.CommitFile
---- One path changed by a commit.
 ---@field status string `M`, `A`, `D`, `R`, or another name-status letter.
 ---@field path string Path after the commit. A deletion keeps the old path.
 ---@field old_path? string Previous path when the file was renamed or copied.
@@ -86,7 +84,7 @@
 ---@field height number Rows. A value between 0 and 1 is a fraction of the screen.
 ---@field split "bottom" | "top"
 ---@field filter "all" | "local" | "remote" | "head" Filter selected when a history window opens.
----@field max_count integer Maximum commits to load.
+---@field max_count integer
 ---@field log_args string[] Extra arguments inserted into `git log`.
 ---@field date_format string `os.date` format, or `"relative"`. Another year is shown; the current year is left off.
 ---@field author_max_width integer

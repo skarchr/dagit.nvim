@@ -183,8 +183,6 @@ end
 -- `SnacksPicker`, which colorschemes usually point at `NormalFloat`).
 local SIDEBAR_GROUPS = { "SnacksPickerList", "SnacksPicker", "NormalFloat" }
 
---- First highlight group that matches the Snacks explorer background.
----
 ---@return string?
 local function sidebar_group()
     for _, name in ipairs(SIDEBAR_GROUPS) do
@@ -194,8 +192,6 @@ local function sidebar_group()
     end
 end
 
---- Highlight group used for `group` on the cursor row.
----
 ---@param group string
 ---@return string
 function M.line_group(group)
