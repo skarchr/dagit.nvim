@@ -13,6 +13,14 @@ describe("git.parse_refs", function()
         }, refs)
     end)
 
+    it("strips the tag prefix and the ref path from a tag", function()
+        assert.same({
+            { name = "main", kind = "head" },
+            { name = "v0.2.0", kind = "tag" },
+            { name = "latest", kind = "tag" },
+        }, git.parse_refs("HEAD -> refs/heads/main, tag: refs/tags/v0.2.0, tag: latest"))
+    end)
+
     it("reads a plain local branch", function()
         assert.same({ { name = "feature", kind = "branch" } }, git.parse_refs("refs/heads/feature"))
     end)

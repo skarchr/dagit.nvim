@@ -65,7 +65,7 @@ the node. On a merge commit, the cell beside the commit is an arrow
 pointing at it. A parent lane that continues through that row draws a
 junction, so the arrow meets the line. The rest of that line stays
 plain. Where a branch is created, the meeting lines stay plain.
-Ghostty, Kitty, and Contour paint the default
+Ghostty, Kitty, Contour, and Rex paint the default
 glyphs to the cell edge. Other terminals use Nerd Font circles. Override
 |dagit-symbols| to draw plain characters instead. A branch that is not
 local uses the muted lane color |DagitGraph1Muted| through
@@ -82,7 +82,8 @@ Override the |dagit-highlights| groups to change them.
 dagit works without calling |dagit.setup()|. The plugin file only creates
 |:Dagit| and the |dagit-mappings| `<Plug>` maps.
 
-Requirements: Neovim 0.10+, Git.
+Requirements: Neovim 0.10+, Git, and a Nerd Font in the terminal. The
+default |dagit-symbols| and |dagit-icons| are Nerd Font glyphs.
 
 ==============================================================================
 2. Commands                                                   *dagit-commands*
@@ -288,10 +289,10 @@ symbols.diagonal_left     string
                     Default `╱`.
 
                     The four commit glyphs must be the same display width.
-                    On Ghostty, Kitty, and Contour the defaults are the
-                    branch-drawing glyphs those terminals paint to the cell
-                    edge, so a straight lane stays continuous. Elsewhere the
-                    defaults are Nerd Font circles and box-drawing lines.
+                    On Ghostty, Kitty, Contour, and Rex the defaults are
+                    the branch-drawing glyphs those terminals paint to the
+                    cell edge, so a straight lane stays continuous. Elsewhere
+                    the defaults are Nerd Font circles and box-drawing lines.
                     Corners and junctions are box-drawing angles (`┐`, `┘`,
                     `└`, `├`, `┤`). The branch-drawing corners are quarter
                     circles, so the bar leaves the midline. The arrows are

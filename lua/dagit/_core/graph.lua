@@ -357,14 +357,17 @@ function M.layout(commits, symbols)
                 new_lanes[at] = parent_lane
             end
         else
-            -- Insert every missing parent before recording column indexes.
-            -- `table.insert` shifts later lanes, so indexes are resolved once
-            -- the row's lanes have stopped moving.
-            local insert_at = idx + 1
+            -- A new parent takes the first open column right of the node.
+            -- Inserting would push every lane to its right over by one
+            -- column, and that lane's line would break between rows.
+            local at = idx
 
             for _, parent_lane in ipairs(fresh) do
-                table.insert(new_lanes, insert_at, parent_lane)
-                insert_at = insert_at + 1
+                repeat
+                    at = at + 1
+                until not new_lanes[at]
+
+                new_lanes[at] = parent_lane
             end
         end
 

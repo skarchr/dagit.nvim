@@ -53,7 +53,8 @@ function M.parse_refs(decoration)
                 name = part:sub(#"refs/tags/" + 1)
                 kind = "tag"
             elseif part:find("^tag: ") then
-                name = part:sub(6)
+                -- `--decorate=full` writes `tag: refs/tags/<name>`.
+                name = part:sub(#"tag: " + 1):gsub("^refs/tags/", "")
                 kind = "tag"
             end
 

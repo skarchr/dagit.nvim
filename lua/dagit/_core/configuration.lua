@@ -26,7 +26,7 @@ local defaults = {
         remote = "",
         tag = "󰓹",
     },
-    -- Ghostty, Kitty, and Contour draw these private-use glyphs themselves,
+    -- Ghostty, Kitty, Contour, and Rex draw these private-use glyphs themselves,
     -- out to the cell edge, so a vertical lane has no gap between rows.
     -- Terminals that do not draw them get `portable_symbols` from `resolve()`.
     symbols = {
@@ -98,7 +98,7 @@ function M.branch_drawing_supported()
 
     local program = string.lower(vim.env.TERM_PROGRAM or "")
 
-    if program == "ghostty" or program == "kitty" or program == "contour" then
+    if program == "ghostty" or program == "kitty" or program == "contour" or program == "rex" then
         return true
     end
 

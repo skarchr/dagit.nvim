@@ -48,8 +48,8 @@
 --- `commit_down`, `commit_up`, and `commit_through` are circles with a
 --- vertical stroke so a straight lane stays connected. All four commit
 --- glyphs must be the same display width. The defaults are the branch-drawing
---- glyphs Ghostty, Kitty, and Contour paint to the cell edge. Other terminals
---- receive Nerd Font circles unless `symbols` is set.
+--- glyphs Ghostty, Kitty, Contour, and Rex paint to the cell edge. Other
+--- terminals receive Nerd Font circles unless `symbols` is set.
 ---@field commit string Lone commit. No line enters or leaves its cell.
 ---@field commit_down string Line continues to the parent below.
 ---@field commit_up string Line continues from the child above.

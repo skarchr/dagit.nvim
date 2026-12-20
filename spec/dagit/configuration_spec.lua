@@ -114,6 +114,29 @@ describe("configuration", function()
         reset()
     end)
 
+    it("keeps branch-drawing symbols on Rex", function()
+        reset()
+        local saved = {
+            ghostty = vim.env.GHOSTTY_RESOURCES_DIR,
+            kitty = vim.env.KITTY_WINDOW_ID,
+            term = vim.env.TERM,
+            program = vim.env.TERM_PROGRAM,
+        }
+        vim.env.GHOSTTY_RESOURCES_DIR = nil
+        vim.env.KITTY_WINDOW_ID = nil
+        vim.env.TERM = "xterm-256color"
+        vim.env.TERM_PROGRAM = "rex"
+
+        local config = configuration.resolve()
+
+        assert.same(configuration.defaults().symbols, config.symbols)
+        vim.env.GHOSTTY_RESOURCES_DIR = saved.ghostty
+        vim.env.KITTY_WINDOW_ID = saved.kitty
+        vim.env.TERM = saved.term
+        vim.env.TERM_PROGRAM = saved.program
+        reset()
+    end)
+
     it("uses nerd font circles when the terminal does not draw branch glyphs", function()
         reset()
         local saved = {

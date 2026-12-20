@@ -1,11 +1,15 @@
 # dagit.nvim
 
+![The history window: a commit graph with merge arrows, HEAD and branch badges, a muted remote-only branch, an
+upstream-gone branch, tags, authors, and dates, under the all/local/remote/head filter line.](docs/screenshot.png)
+
 Git history in a horizontal split. Each row is a graph, an abbreviated hash, `HEAD` and the branch names, and the subject. When another branch leaves that same merge, the merged parent stays on the node and the other branch joins the line above it. On a merge commit, the cell beside the commit is an arrow pointing at it. A parent lane that continues through that row draws a junction so the arrow meets the line. Where a branch is created, the lines meet with a plain bar. Tags, the author, and the date with its time stay on the right. The highlighted row has `>` on the left and the cursor-line background. Opening the history places that highlight on the checked-out commit. The commit HEAD points at is drawn in bold. A commit that is not on any remote uses a different hash color. A branch that is not local is drawn in a muted lane color, and the text on those commits is muted the same way. `<C-o>` copies the full hash. The caret is hidden in that window.
 
 ## Requirements
 
 - Neovim 0.10 or newer
 - Git
+- A [Nerd Font](https://www.nerdfonts.com/) in the terminal. The default graph symbols and branch icons are Nerd Font glyphs, so they show as boxes on GitHub and in other fonts.
 
 ## Install
 
@@ -120,7 +124,7 @@ require("dagit").setup({
         tag = "󰓹",
     },
     symbols = {
-        -- Ghostty, Kitty, and Contour draw these to the cell edge.
+        -- Ghostty, Kitty, Contour, and Rex draw these to the cell edge.
         -- Other terminals fall back to Nerd Font circles unless you set this.
         commit = "",
         commit_down = "",       -- line continues downward
@@ -202,3 +206,21 @@ make test
 ```
 
 That runs the spec files inside Neovim. With [busted](https://lunarmodules.github.io/busted/) installed, `busted .` runs the same files.
+
+## Privacy
+
+dagit runs only local, read-only `git` commands and never contacts a network service. It has no telemetry and stores
+nothing. `<C-o>` copies a commit hash to the unnamed register and, when Neovim has a clipboard, to the `+` register.
+
+## How it was built
+
+dagit.nvim is developed with the help of AI coding agents, mainly [Claude Code](https://claude.com/claude-code). The
+maintainer directs the design and decides what is merged, and every change is checked by the test suite in CI.
+
+## License
+
+dagit.nvim is licensed under the [MIT License](LICENSE).
+
+dagit.nvim is provided "as is", without warranty of any kind, and you use it at your own risk. It only reads the
+repository: it runs `git log`, `git rev-list`, `git for-each-ref`, `git diff-tree`, and `git rev-parse`, and never
+commits, checks out, fetches, or writes to the working tree or the git directory. See the license for the full terms.

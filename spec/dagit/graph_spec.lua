@@ -130,6 +130,50 @@ describe("graph.layout", function()
         }))
     end)
 
+    it("opens a merged parent in a free column without moving the lanes to its right", function()
+        assert.same({
+            symbols.commit_down,
+            symbols.vertical .. " " .. symbols.commit_down,
+            symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_down,
+            symbols.vertical .. " " .. symbols.commit_up .. " " .. symbols.vertical,
+            symbols.commit_through .. symbols.arrow_left .. symbols.branch_start .. " " .. symbols.vertical,
+            symbols.vertical .. " " .. symbols.commit_through .. " " .. symbols.vertical,
+            symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_through,
+            symbols.commit_up .. symbols.horizontal .. symbols.merge_right .. symbols.horizontal .. symbols.merge_right,
+        }, texts({
+            { hash = "left", parents = { "M" } },
+            { hash = "mid", parents = { "mid2" } },
+            { hash = "right", parents = { "R" } },
+            { hash = "mid2", parents = {} },
+            { hash = "M", parents = { "A", "B" } },
+            { hash = "B", parents = { "A" } },
+            { hash = "R", parents = { "A" } },
+            { hash = "A", parents = {} },
+        }))
+    end)
+
+    it("crosses a lane beside the node rather than move it for a merged parent", function()
+        assert.same({
+            symbols.commit_down,
+            symbols.vertical .. " " .. symbols.commit_down,
+            symbols.commit_through
+                .. symbols.arrow_left
+                .. symbols.vertical
+                .. symbols.horizontal
+                .. symbols.branch_start,
+            symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_through,
+            symbols.vertical .. " " .. symbols.commit_through .. " " .. symbols.vertical,
+            symbols.commit_up .. symbols.horizontal .. symbols.merge_right .. symbols.horizontal .. symbols.merge_right,
+        }, texts({
+            { hash = "main", parents = { "M" } },
+            { hash = "other", parents = { "O" } },
+            { hash = "M", parents = { "A", "B" } },
+            { hash = "B", parents = { "A" } },
+            { hash = "O", parents = { "A" } },
+            { hash = "A", parents = {} },
+        }))
+    end)
+
     it("keeps the merged parent on the node when a side branch joins the line above", function()
         local rows = graph.layout({
             { hash = "main", parents = { "merge" } },
