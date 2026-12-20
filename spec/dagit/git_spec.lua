@@ -72,7 +72,10 @@ end)
 
 describe("git.parse_body", function()
     it("drops blank edges and keeps a paragraph break", function()
-        assert.same({ "Explain the rework.", "", "Second paragraph." }, git.parse_body("\nExplain the rework.\n\nSecond paragraph.\n"))
+        assert.same(
+            { "Explain the rework.", "", "Second paragraph." },
+            git.parse_body("\nExplain the rework.\n\nSecond paragraph.\n")
+        )
     end)
 
     it("returns nothing for a subject-only commit", function()
@@ -80,7 +83,10 @@ describe("git.parse_body", function()
     end)
 
     it("drops a leading byte-order mark", function()
-        assert.same({ "Show dates (not time) for expiration" }, git.parse_body("\239\187\191Show dates (not time) for expiration\n"))
+        assert.same(
+            { "Show dates (not time) for expiration" },
+            git.parse_body("\239\187\191Show dates (not time) for expiration\n")
+        )
     end)
 end)
 

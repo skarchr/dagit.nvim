@@ -16,15 +16,18 @@ end
 
 describe("graph.layout", function()
     it("draws a straight line for linear history", function()
-        assert.same({
-            symbols.commit_down,
-            symbols.commit_through,
-            symbols.commit_up,
-        }, texts({
-            { hash = "c3", parents = { "c2" } },
-            { hash = "c2", parents = { "c1" } },
-            { hash = "c1", parents = {} },
-        }))
+        assert.same(
+            {
+                symbols.commit_down,
+                symbols.commit_through,
+                symbols.commit_up,
+            },
+            texts({
+                { hash = "c3", parents = { "c2" } },
+                { hash = "c2", parents = { "c1" } },
+                { hash = "c1", parents = {} },
+            })
+        )
     end)
 
     it("records the lanes that continue below a commit", function()
@@ -51,127 +54,160 @@ describe("graph.layout", function()
     end)
 
     it("draws a branch to the right of a merge", function()
-        assert.same({
-            symbols.commit_down .. symbols.arrow_left .. symbols.branch_start,
-            symbols.vertical .. " " .. symbols.commit_through,
-            symbols.vertical .. " " .. symbols.commit_through,
-            symbols.vertical .. " " .. symbols.commit_through,
-            symbols.commit_through .. " " .. symbols.vertical,
-            symbols.commit_up .. symbols.horizontal .. symbols.merge_right,
-        }, texts({
-            { hash = "M", parents = { "A", "B3" } },
-            { hash = "B3", parents = { "B2" } },
-            { hash = "B2", parents = { "B1" } },
-            { hash = "B1", parents = { "C" } },
-            { hash = "A", parents = { "C" } },
-            { hash = "C", parents = {} },
-        }))
+        assert.same(
+            {
+                symbols.commit_down .. symbols.arrow_left .. symbols.branch_start,
+                symbols.vertical .. " " .. symbols.commit_through,
+                symbols.vertical .. " " .. symbols.commit_through,
+                symbols.vertical .. " " .. symbols.commit_through,
+                symbols.commit_through .. " " .. symbols.vertical,
+                symbols.commit_up .. symbols.horizontal .. symbols.merge_right,
+            },
+            texts({
+                { hash = "M", parents = { "A", "B3" } },
+                { hash = "B3", parents = { "B2" } },
+                { hash = "B2", parents = { "B1" } },
+                { hash = "B1", parents = { "C" } },
+                { hash = "A", parents = { "C" } },
+                { hash = "C", parents = {} },
+            })
+        )
     end)
 
     it("draws a one-commit branch merged back into its parent", function()
-        assert.same({
-            symbols.commit_down .. symbols.arrow_left .. symbols.branch_start,
-            symbols.vertical .. " " .. symbols.commit_through,
-            symbols.commit_up .. symbols.horizontal .. symbols.merge_right,
-        }, texts({
-            { hash = "M", parents = { "A", "B" } },
-            { hash = "B", parents = { "A" } },
-            { hash = "A", parents = {} },
-        }))
+        assert.same(
+            {
+                symbols.commit_down .. symbols.arrow_left .. symbols.branch_start,
+                symbols.vertical .. " " .. symbols.commit_through,
+                symbols.commit_up .. symbols.horizontal .. symbols.merge_right,
+            },
+            texts({
+                { hash = "M", parents = { "A", "B" } },
+                { hash = "B", parents = { "A" } },
+                { hash = "A", parents = {} },
+            })
+        )
     end)
 
     it("joins two tips into their common parent", function()
-        assert.same({
-            symbols.commit_down,
-            symbols.vertical .. " " .. symbols.commit_down,
-            symbols.commit_up .. symbols.horizontal .. symbols.merge_right,
-        }, texts({
-            { hash = "A", parents = { "C" } },
-            { hash = "B", parents = { "C" } },
-            { hash = "C", parents = {} },
-        }))
+        assert.same(
+            {
+                symbols.commit_down,
+                symbols.vertical .. " " .. symbols.commit_down,
+                symbols.commit_up .. symbols.horizontal .. symbols.merge_right,
+            },
+            texts({
+                { hash = "A", parents = { "C" } },
+                { hash = "B", parents = { "C" } },
+                { hash = "C", parents = {} },
+            })
+        )
     end)
 
     it("keeps a lane in its column when a column to its left closes", function()
-        assert.same({
-            symbols.commit_down,
-            symbols.vertical .. " " .. symbols.commit_down,
-            symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_down,
-            symbols.commit_through .. symbols.horizontal .. symbols.merge_right .. " " .. symbols.vertical,
-            symbols.commit_through .. "   " .. symbols.vertical,
-            symbols.vertical .. "   " .. symbols.commit_through,
-            symbols.commit_up .. symbols.horizontal .. symbols.horizontal .. symbols.horizontal .. symbols.merge_right,
-        }, texts({
-            { hash = "tip", parents = { "ecfc" } },
-            { hash = "wip", parents = { "ecfc" } },
-            { hash = "api1", parents = { "api2" } },
-            { hash = "ecfc", parents = { "main2" } },
-            { hash = "main2", parents = { "base" } },
-            { hash = "api2", parents = { "base" } },
-            { hash = "base", parents = {} },
-        }))
+        assert.same(
+            {
+                symbols.commit_down,
+                symbols.vertical .. " " .. symbols.commit_down,
+                symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_down,
+                symbols.commit_through .. symbols.horizontal .. symbols.merge_right .. " " .. symbols.vertical,
+                symbols.commit_through .. "   " .. symbols.vertical,
+                symbols.vertical .. "   " .. symbols.commit_through,
+                symbols.commit_up
+                    .. symbols.horizontal
+                    .. symbols.horizontal
+                    .. symbols.horizontal
+                    .. symbols.merge_right,
+            },
+            texts({
+                { hash = "tip", parents = { "ecfc" } },
+                { hash = "wip", parents = { "ecfc" } },
+                { hash = "api1", parents = { "api2" } },
+                { hash = "ecfc", parents = { "main2" } },
+                { hash = "main2", parents = { "base" } },
+                { hash = "api2", parents = { "base" } },
+                { hash = "base", parents = {} },
+            })
+        )
     end)
 
     it("starts a new branch in a column a finished lane left open", function()
-        assert.same({
-            symbols.commit_down,
-            symbols.vertical .. " " .. symbols.commit_down,
-            symbols.commit_up .. " " .. symbols.vertical,
-            symbols.commit_down .. " " .. symbols.vertical,
-            symbols.vertical .. " " .. symbols.commit_through,
-            symbols.commit_up .. symbols.horizontal .. symbols.merge_right,
-        }, texts({
-            { hash = "L", parents = { "Lroot" } },
-            { hash = "R", parents = { "R2" } },
-            { hash = "Lroot", parents = {} },
-            { hash = "new", parents = { "base" } },
-            { hash = "R2", parents = { "base" } },
-            { hash = "base", parents = {} },
-        }))
+        assert.same(
+            {
+                symbols.commit_down,
+                symbols.vertical .. " " .. symbols.commit_down,
+                symbols.commit_up .. " " .. symbols.vertical,
+                symbols.commit_down .. " " .. symbols.vertical,
+                symbols.vertical .. " " .. symbols.commit_through,
+                symbols.commit_up .. symbols.horizontal .. symbols.merge_right,
+            },
+            texts({
+                { hash = "L", parents = { "Lroot" } },
+                { hash = "R", parents = { "R2" } },
+                { hash = "Lroot", parents = {} },
+                { hash = "new", parents = { "base" } },
+                { hash = "R2", parents = { "base" } },
+                { hash = "base", parents = {} },
+            })
+        )
     end)
 
     it("opens a merged parent in a free column without moving the lanes to its right", function()
-        assert.same({
-            symbols.commit_down,
-            symbols.vertical .. " " .. symbols.commit_down,
-            symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_down,
-            symbols.vertical .. " " .. symbols.commit_up .. " " .. symbols.vertical,
-            symbols.commit_through .. symbols.arrow_left .. symbols.branch_start .. " " .. symbols.vertical,
-            symbols.vertical .. " " .. symbols.commit_through .. " " .. symbols.vertical,
-            symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_through,
-            symbols.commit_up .. symbols.horizontal .. symbols.merge_right .. symbols.horizontal .. symbols.merge_right,
-        }, texts({
-            { hash = "left", parents = { "M" } },
-            { hash = "mid", parents = { "mid2" } },
-            { hash = "right", parents = { "R" } },
-            { hash = "mid2", parents = {} },
-            { hash = "M", parents = { "A", "B" } },
-            { hash = "B", parents = { "A" } },
-            { hash = "R", parents = { "A" } },
-            { hash = "A", parents = {} },
-        }))
+        assert.same(
+            {
+                symbols.commit_down,
+                symbols.vertical .. " " .. symbols.commit_down,
+                symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_down,
+                symbols.vertical .. " " .. symbols.commit_up .. " " .. symbols.vertical,
+                symbols.commit_through .. symbols.arrow_left .. symbols.branch_start .. " " .. symbols.vertical,
+                symbols.vertical .. " " .. symbols.commit_through .. " " .. symbols.vertical,
+                symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_through,
+                symbols.commit_up
+                    .. symbols.horizontal
+                    .. symbols.merge_right
+                    .. symbols.horizontal
+                    .. symbols.merge_right,
+            },
+            texts({
+                { hash = "left", parents = { "M" } },
+                { hash = "mid", parents = { "mid2" } },
+                { hash = "right", parents = { "R" } },
+                { hash = "mid2", parents = {} },
+                { hash = "M", parents = { "A", "B" } },
+                { hash = "B", parents = { "A" } },
+                { hash = "R", parents = { "A" } },
+                { hash = "A", parents = {} },
+            })
+        )
     end)
 
     it("crosses a lane beside the node rather than move it for a merged parent", function()
-        assert.same({
-            symbols.commit_down,
-            symbols.vertical .. " " .. symbols.commit_down,
-            symbols.commit_through
-                .. symbols.arrow_left
-                .. symbols.vertical
-                .. symbols.horizontal
-                .. symbols.branch_start,
-            symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_through,
-            symbols.vertical .. " " .. symbols.commit_through .. " " .. symbols.vertical,
-            symbols.commit_up .. symbols.horizontal .. symbols.merge_right .. symbols.horizontal .. symbols.merge_right,
-        }, texts({
-            { hash = "main", parents = { "M" } },
-            { hash = "other", parents = { "O" } },
-            { hash = "M", parents = { "A", "B" } },
-            { hash = "B", parents = { "A" } },
-            { hash = "O", parents = { "A" } },
-            { hash = "A", parents = {} },
-        }))
+        assert.same(
+            {
+                symbols.commit_down,
+                symbols.vertical .. " " .. symbols.commit_down,
+                symbols.commit_through
+                    .. symbols.arrow_left
+                    .. symbols.vertical
+                    .. symbols.horizontal
+                    .. symbols.branch_start,
+                symbols.vertical .. " " .. symbols.vertical .. " " .. symbols.commit_through,
+                symbols.vertical .. " " .. symbols.commit_through .. " " .. symbols.vertical,
+                symbols.commit_up
+                    .. symbols.horizontal
+                    .. symbols.merge_right
+                    .. symbols.horizontal
+                    .. symbols.merge_right,
+            },
+            texts({
+                { hash = "main", parents = { "M" } },
+                { hash = "other", parents = { "O" } },
+                { hash = "M", parents = { "A", "B" } },
+                { hash = "B", parents = { "A" } },
+                { hash = "O", parents = { "A" } },
+                { hash = "A", parents = {} },
+            })
+        )
     end)
 
     it("keeps the merged parent on the node when a side branch joins the line above", function()
@@ -226,17 +262,20 @@ describe("graph.layout", function()
     end)
 
     it("keeps sibling lines apart until their shared parent", function()
-        assert.same({
-            symbols.commit_down,
-            symbols.vertical .. " " .. symbols.commit_down,
-            symbols.commit_through .. " " .. symbols.vertical,
-            symbols.commit_through .. symbols.horizontal .. symbols.merge_right,
-        }, texts({
-            { hash = "sunday", parents = { "origin" } },
-            { hash = "main", parents = { "base" } },
-            { hash = "origin", parents = { "base" } },
-            { hash = "base", parents = { "older" } },
-        }))
+        assert.same(
+            {
+                symbols.commit_down,
+                symbols.vertical .. " " .. symbols.commit_down,
+                symbols.commit_through .. " " .. symbols.vertical,
+                symbols.commit_through .. symbols.horizontal .. symbols.merge_right,
+            },
+            texts({
+                { hash = "sunday", parents = { "origin" } },
+                { hash = "main", parents = { "base" } },
+                { hash = "origin", parents = { "base" } },
+                { hash = "base", parents = { "older" } },
+            })
+        )
     end)
 
     it("keeps a branch line's color across lanes it crosses", function()
@@ -301,21 +340,24 @@ describe("graph.layout", function()
     end)
 
     it("points a merge from a continuing lane into that commit", function()
-        assert.same({
-            symbols.commit_down,
-            symbols.vertical .. " " .. symbols.commit_down,
-            symbols.join_right .. symbols.arrow_right .. symbols.commit_through,
-            symbols.vertical .. " " .. symbols.commit_through,
-            symbols.commit_through .. " " .. symbols.vertical,
-            symbols.commit_up .. symbols.horizontal .. symbols.merge_right,
-        }, texts({
-            { hash = "main_tip", parents = { "main_mid" } },
-            { hash = "feature_tip", parents = { "merge" } },
-            { hash = "merge", parents = { "feature_prev", "main_mid" } },
-            { hash = "feature_prev", parents = { "base" } },
-            { hash = "main_mid", parents = { "base" } },
-            { hash = "base", parents = {} },
-        }))
+        assert.same(
+            {
+                symbols.commit_down,
+                symbols.vertical .. " " .. symbols.commit_down,
+                symbols.join_right .. symbols.arrow_right .. symbols.commit_through,
+                symbols.vertical .. " " .. symbols.commit_through,
+                symbols.commit_through .. " " .. symbols.vertical,
+                symbols.commit_up .. symbols.horizontal .. symbols.merge_right,
+            },
+            texts({
+                { hash = "main_tip", parents = { "main_mid" } },
+                { hash = "feature_tip", parents = { "merge" } },
+                { hash = "merge", parents = { "feature_prev", "main_mid" } },
+                { hash = "feature_prev", parents = { "base" } },
+                { hash = "main_mid", parents = { "base" } },
+                { hash = "base", parents = {} },
+            })
+        )
     end)
 
     it("draws a wide arrow as a single cell", function()

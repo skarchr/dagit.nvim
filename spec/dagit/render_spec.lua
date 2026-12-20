@@ -209,7 +209,11 @@ describe("render.build", function()
             for _, span in ipairs(line.spans) do
                 local group = span.group
 
-                if group:find("Rev", 1, true) or group:find("HeadMark", 1, true) or group:find("UpstreamGone", 1, true) then
+                if
+                    group:find("Rev", 1, true)
+                    or group:find("HeadMark", 1, true)
+                    or group:find("UpstreamGone", 1, true)
+                then
                     parts[#parts + 1] = line.text:sub(span.start + 1, span.stop)
                 end
             end

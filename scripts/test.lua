@@ -25,13 +25,7 @@ function assert.same(expected, actual)
         return
     end
 
-    error(
-        "expected "
-            .. vim.inspect(expected)
-            .. "\ngot      "
-            .. vim.inspect(actual),
-        2
-    )
+    error("expected " .. vim.inspect(expected) .. "\ngot      " .. vim.inspect(actual), 2)
 end
 
 ---@param expected any

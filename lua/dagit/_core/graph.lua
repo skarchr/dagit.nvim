@@ -99,10 +99,10 @@ function M.layout(commits, symbols)
 
     -- Nearest target first. A column that already ended stays blank, so a
     -- later elbow does not paint across it.
-    local function elbows(lanes, origin, targets, corner, color_at, muted_at)
+    local function elbows(row_lanes, origin, targets, corner, color_at, muted_at)
         local revealed = {}
 
-        for index, lane in ipairs(lanes) do
+        for index, lane in ipairs(row_lanes) do
             if lane then
                 revealed[index] = true
             end
@@ -152,14 +152,14 @@ function M.layout(commits, symbols)
 
             local cell = 0
 
-            for index = 1, #lanes do
+            for index = 1, #row_lanes do
                 local glyph = " "
                 local glyph_color = 0
                 local glyph_muted = false
                 local link = " "
                 local link_color = 0
                 local link_muted_cell = false
-                local lane = lanes[index]
+                local lane = row_lanes[index]
 
                 if revealed[index] and type(lane) == "table" then
                     glyph = symbols.vertical

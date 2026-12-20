@@ -234,7 +234,13 @@ end
 ---@param remote boolean
 ---@return string
 local function quiet(group, remote)
-    if remote and group ~= "DagitHead" and group ~= "DagitHeadMark" and group ~= "DagitUpstreamGone" and not group:find("Muted$") then
+    if
+        remote
+        and group ~= "DagitHead"
+        and group ~= "DagitHeadMark"
+        and group ~= "DagitUpstreamGone"
+        and not group:find("Muted$")
+    then
         return group .. "Muted"
     end
 
@@ -836,13 +842,13 @@ function M.detail_virt_lines(line, detail)
         end
 
         for index, part in ipairs(parts) do
-            local text = part[1]
+            local piece = part[1]
 
             if index == 1 then
-                text = DETAIL_INDENT .. text
+                piece = DETAIL_INDENT .. piece
             end
 
-            chunks[#chunks + 1] = { text, part[2] }
+            chunks[#chunks + 1] = { piece, part[2] }
         end
 
         return chunks

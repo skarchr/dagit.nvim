@@ -192,15 +192,15 @@ local function sidebar_group()
     end
 end
 
----@param group string
+---@param name string
 ---@return string
-function M.line_group(group)
-    local base = group:gsub("Bold$", "")
+function M.line_group(name)
+    local base = name:gsub("Bold$", "")
 
     local head_label = base == "DagitHead" or base == "DagitHeadMark"
 
     if LINKS[base] or base:find("^DagitGraph%d") or base:find("Muted$") or head_label then
-        return group .. "Line"
+        return name .. "Line"
     end
 
     return "DagitLine"
@@ -301,22 +301,30 @@ local function define_lane_badges()
         local lane_cterm = source.ctermfg
 
         if paper and lane then
-            vim.api.nvim_set_hl(0, source_name .. "Rev", present({
-                fg = paper,
-                bg = lane,
-                ctermfg = paper_cterm,
-                ctermbg = lane_cterm,
-                bold = true,
-                default = true,
-            }))
+            vim.api.nvim_set_hl(
+                0,
+                source_name .. "Rev",
+                present({
+                    fg = paper,
+                    bg = lane,
+                    ctermfg = paper_cterm,
+                    ctermbg = lane_cterm,
+                    bold = true,
+                    default = true,
+                })
+            )
         else
-            vim.api.nvim_set_hl(0, source_name .. "Rev", present({
-                fg = lane,
-                ctermfg = lane_cterm,
-                bold = true,
-                reverse = true,
-                default = true,
-            }))
+            vim.api.nvim_set_hl(
+                0,
+                source_name .. "Rev",
+                present({
+                    fg = lane,
+                    ctermfg = lane_cterm,
+                    bold = true,
+                    reverse = true,
+                    default = true,
+                })
+            )
         end
     end
 
@@ -332,22 +340,30 @@ local function define_head_label()
     local paper, paper_cterm = paper_color()
 
     if paper and accent then
-        vim.api.nvim_set_hl(0, "DagitHeadMark", present({
-            fg = paper,
-            bg = accent,
-            ctermfg = paper_cterm,
-            ctermbg = accent_cterm,
-            bold = true,
-            default = true,
-        }))
+        vim.api.nvim_set_hl(
+            0,
+            "DagitHeadMark",
+            present({
+                fg = paper,
+                bg = accent,
+                ctermfg = paper_cterm,
+                ctermbg = accent_cterm,
+                bold = true,
+                default = true,
+            })
+        )
     else
-        vim.api.nvim_set_hl(0, "DagitHeadMark", present({
-            fg = accent,
-            ctermfg = accent_cterm,
-            bold = true,
-            reverse = true,
-            default = true,
-        }))
+        vim.api.nvim_set_hl(
+            0,
+            "DagitHeadMark",
+            present({
+                fg = accent,
+                ctermfg = accent_cterm,
+                bold = true,
+                reverse = true,
+                default = true,
+            })
+        )
     end
 end
 
@@ -362,13 +378,17 @@ local function head_mark_line(cursor)
     local accent_cterm = mark.ctermbg or mark.ctermfg
 
     local function paint(name)
-        vim.api.nvim_set_hl(0, name, present({
-            fg = accent,
-            bg = cursor.bg,
-            ctermfg = accent_cterm,
-            ctermbg = cursor.ctermbg,
-            bold = true,
-        }))
+        vim.api.nvim_set_hl(
+            0,
+            name,
+            present({
+                fg = accent,
+                bg = cursor.bg,
+                ctermfg = accent_cterm,
+                ctermbg = cursor.ctermbg,
+                bold = true,
+            })
+        )
     end
 
     paint("DagitHeadMarkLine")
