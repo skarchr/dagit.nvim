@@ -1,0 +1,50 @@
+name: Release
+
+# Pushing a tag such as v0.2.0 publishes a GitHub release for it, with that version's section of CHANGELOG.md as
+# the notes. To publish a release for a tag that already exists, run this workflow by hand and name the tag.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The existing tag to release, e.g. v0.1.0"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    # Only this job can write: it creates the release. It runs no third-party actions after checkout.
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - name: Extract the release notes from CHANGELOG.md
+        run: |
+          heading="## [${TAG#v}]"
+          # Print the lines under the heading, up to the next version heading or the link references.
+          awk -v heading="$heading" '
+            index($0, "## [") == 1 { if (found) exit; found = index($0, heading) == 1; next }
+            /^\[[^]]+\]: / { if (found) exit }
+            found
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no section '$heading' for tag $TAG"
+            exit 1
+          fi
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

@@ -1,0 +1,11 @@
+# Keeps the hash-pinned GitHub Actions in .github/workflows up to date. Each update bumps the hash and its version
+# comment together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

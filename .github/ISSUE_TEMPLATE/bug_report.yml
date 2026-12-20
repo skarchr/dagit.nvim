@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in dagit.nvim does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Include any error messages.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence of commands and git history that shows the problem.
+      placeholder: |
+        1. Open a git repository with a merge commit.
+        2. Run :Dagit.
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: nvim --version
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: terminal
+    attributes:
+      label: Terminal and font
+      description: The terminal emulator and font, for problems with how the graph is drawn.
+      placeholder: Ghostty 1.2, JetBrainsMono Nerd Font
+  - type: textarea
+    id: health
+    attributes:
+      label: ":checkhealth dagit"
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration
+      description: Your dagit settings (setup() or vim.g.dagit), if you changed any.
+      render: lua
